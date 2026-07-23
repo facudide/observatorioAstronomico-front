@@ -1,0 +1,46 @@
+@using StellarMinds_Cliente.Models.Equipos
+@model IEnumerable<StellarMinds_Cliente.Models.Equipos.TelescopioModel>
+
+@{
+    ViewData["Title"] = "Telescopios";
+}
+
+<h1 class="page-title">Telescopios</h1>
+<p class="page-subtitle">Listado de telescopios disponibles en el club</p>
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-danger">@ViewBag.msg</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay telescopios registrados.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Cant. disponible</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (TelescopioModel telescopio in Model)
+            {
+                <tr>
+                    <td>@telescopio.Marca</td>
+                    <td>@telescopio.Modelo</td>
+                    <td>@telescopio.CantDisponible</td>
+                    <td>
+                        <a asp-controller="Telescopio" asp-action="SociosPorTelescopio"
+                           asp-route-id="@telescopio.Id" class="btn btn-info btn-sm">Ver socios</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

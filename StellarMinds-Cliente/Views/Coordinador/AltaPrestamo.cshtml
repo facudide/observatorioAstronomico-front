@@ -1,0 +1,117 @@
+﻿@using StellarMinds_Cliente.Models.Equipos
+@using StellarMinds_Cliente.Models.Usuarios
+@model StellarMinds_Cliente.Models.Prestamos.PrestamoAltaModel
+
+@{
+    ViewData["Title"] = "Alta de Préstamo";
+}
+
+<h1>Alta de Préstamo</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="AltaPrestamo" asp-controller="Coordinador" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaInicio">Fecha de inicio</label>
+                <input asp-for="FechaInicio" type="date" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" id="fechaInicio" />
+                <span asp-validation-for="FechaInicio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaFin">Fecha de fin</label>
+                <input asp-for="FechaFin" type="date" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" id="fechaFin" />
+                <span asp-validation-for="FechaFin" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="SocioId">Socio solicitante</label>
+                <select asp-for="SocioId" class="form-control" id="SocioId">
+                    <option value="">Seleccioná un socio</option>
+                    @foreach (UsuarioListadoModel u in ViewBag.Socios as IEnumerable<UsuarioListadoModel> ?? Enumerable.Empty<UsuarioListadoModel>())
+                    {
+                        <option value="@u.Id">@u.Nombre @u.Apellido - @u.Username</option>
+                    }
+                </select>
+                <span asp-validation-for="SocioId" class="text-danger"></span>
+                <span id="errorSocio" class="text-danger"></span>
+            </div>
+
+
+
+
+            <div class="form-group mb-3">
+                <label asp-for="TelescopioId">Telescopio</label>
+                <select asp-for="TelescopioId" class="form-control" id="TelescopioId">
+                    <option value="">Seleccioná un telescopio</option>
+                    @foreach (TelescopioModel t in ViewBag.Telescopios as IEnumerable<TelescopioModel> ?? Enumerable.Empty<TelescopioModel>())
+                    {
+                        <option value="@t.Id">@t.Marca @t.Modelo - Apertura: @t.Apertura</option>
+                    }
+                </select>
+                <span asp-validation-for="TelescopioId" class="text-danger"></span>
+                <span id="errorTelescopio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="MonturaId">Montura</label>
+                <select asp-for="MonturaId" class="form-control" id="MonturaId">
+                    <option value="">Seleccioná una montura</option>
+                    @foreach (MonturaModel m in ViewBag.Monturas as IEnumerable<MonturaModel> ?? Enumerable.Empty<MonturaModel>())
+                    {
+                        <option value="@m.Id">@m.Marca @m.Modelo - @m.TipoMontura</option>
+                    }
+                </select>
+                <span asp-validation-for="MonturaId" class="text-danger"></span>
+                <span id="errorMontura" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CamaraId">Cámara (opcional)</label>
+                <select asp-for="CamaraId" class="form-control" id="camaraSelect">
+                    <option value="">Sin cámara</option>
+                    @foreach (CamaraModel c in ViewBag.Camaras as IEnumerable<CamaraModel> ?? Enumerable.Empty<CamaraModel>())
+                    {
+                        <option value="@c.Id">@c.Marca @c.Modelo - @c.TipoSensor</option>
+                    }
+                </select>
+                <span id="errorCamara" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="OcularId">Ocular (opcional)</label>
+                <select asp-for="OcularId" class="form-control" id="ocularSelect">
+                    <option value="">Sin ocular</option>
+                    @foreach (OcularModel o in ViewBag.Oculares as IEnumerable<OcularModel> ?? Enumerable.Empty<OcularModel>())
+                    {
+                        <option value="@o.Id">@o.Marca @o.Modelo - Ángulo: @o.AnguloVision°</option>
+                    }
+                </select>
+                <span id="errorOcular" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Crear préstamo</button>
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@section Scripts {
+    <script src="~/js/prestamo.js"></script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        document.getElementById("fechaInicio").addEventListener("change", function () {
+        document.getElementById("fechaFin").min = this.value;
+        });
+    </script>
+}

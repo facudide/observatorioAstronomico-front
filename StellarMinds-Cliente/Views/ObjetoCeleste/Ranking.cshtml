@@ -1,0 +1,49 @@
+@using StellarMinds_Cliente.Models.ObjetosCelestes
+@model IEnumerable<StellarMinds_Cliente.Models.ObjetosCelestes.ObjetoCelesteRankingModel>
+
+@{
+    ViewData["Title"] = "Ranking de Objetos Celestes";
+}
+
+<h1 class="page-title">Ranking de Objetos Celestes</h1>
+<p class="page-subtitle">Los objetos más observados por los socios del club</p>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay objetos celestes observados aún.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th style="width:3rem;">#</th>
+                <th>Nombre</th>
+                <th>Tipo</th>
+                <th>Veces observado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int pos = 1;
+            }
+            @foreach (ObjetoCelesteRankingModel objeto in Model)
+            {
+                <tr>
+                    <td>
+                        <span class="rank-pos rank-pos-@(pos <= 3 ? pos.ToString() : "n")">@pos</span>
+                    </td>
+                    <td>@objeto.Nombre</td>
+                    <td><span class="badge-estado badge-devuelto">@objeto.Tipo</span></td>
+                    <td>@objeto.VecesObservado</td>
+                </tr>
+                pos++;
+            }
+        </tbody>
+    </table>
+}

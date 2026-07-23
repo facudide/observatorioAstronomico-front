@@ -1,0 +1,47 @@
+@using StellarMinds_Cliente.Models.Auditorias
+@{
+    ViewData["Title"] = "Auditorías";
+    List<AuditoriaPrestamoModel> auditorias = ViewBag.Auditorias;
+}
+<div class="mb-3">
+    <a asp-controller="Administrador" asp-action="ListadoPrestamosXCoordinador" class="btn btn-secondary btn-sm">← Volver</a>
+</div>
+<h1 class="page-title">Auditorías del Préstamo #@ViewBag.PrestamoId</h1>
+<p class="page-subtitle">Historial de acciones registradas para este préstamo</p>
+@if (auditorias == null || !auditorias.Any())
+{
+    <div class="alert alert-info mt-3">No hay auditorías registradas para este préstamo.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Préstamo ID</th>
+                <th>Coordinador</th>
+                <th>Fecha</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (AuditoriaPrestamoModel a in auditorias)
+            {
+                <tr>
+                    <td>@a.PrestamoID</td>
+                    <td>@a.CoordinadorNombre @a.CoordinadorApellido</td>
+                    <td>@a.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        @if (a.Accion.ToString() == "Alta")
+                        {
+                            <span class="badge-estado badge-enprestamo">Alta</span>
+                        }
+                        else
+                        {
+                            <span class="badge-estado badge-devuelto">@a.Accion</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

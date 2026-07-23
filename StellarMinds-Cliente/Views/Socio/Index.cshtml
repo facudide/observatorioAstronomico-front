@@ -1,0 +1,40 @@
+﻿@* Index Socio *@
+<div class="container mt-5">
+    <h2 class="mb-4">Panel del Socio</h2>
+    <div class="row">
+        
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Mis préstamos</h5>
+                    <p class="card-text">Consultá tus préstamos por mes y año.</p>
+                    <a asp-controller="Socio" asp-action="PrestamosPorFecha" class="btn btn-primary">Ver préstamos</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Nueva observación</h5>
+                    <p class="card-text">Registrá una observación de un objeto celeste.</p>
+                    <a asp-controller="Socio" asp-action="AltaObservacion" class="btn btn-primary">Registrar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Ranking de objetos celestes</h5>
+                    <p class="card-text">Mirá los objetos más observados por los socios.</p>
+                    <a asp-controller="ObjetoCeleste" asp-action="Ranking" class="btn btn-primary">Ver ranking</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+            @if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}

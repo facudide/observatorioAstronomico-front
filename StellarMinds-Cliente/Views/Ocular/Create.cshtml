@@ -1,0 +1,64 @@
+@model StellarMinds_Cliente.Models.Equipos.OcularAltaModel
+
+@{
+    ViewData["Title"] = "Crear Ocular";
+}
+
+<h1>Crear Nuevo Ocular</h1>
+
+<h4>Ingresa los datos del ocular</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" asp-controller="Ocular" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Marca" class="control-label"></label>
+                <input asp-for="Marca" class="form-control" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Modelo" class="control-label"></label>
+                <input asp-for="Modelo" class="form-control" />
+                <span asp-validation-for="Modelo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CantDisponible" class="control-label"></label>
+                <input asp-for="CantDisponible" type="number" class="form-control" />
+                <span asp-validation-for="CantDisponible" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Diametro" class="form-label"></label>
+                <input asp-for="Diametro" class="form-control" type="number" step="0.01" value="1" />
+                <span asp-validation-for="Diametro" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="AnguloVision" class="form-label"></label>
+                <input asp-for="AnguloVision" class="form-control" type="number" step="0.01" value="1" />
+                <span asp-validation-for="AnguloVision" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Volver al Listado</a>
+</div>
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-danger">@ViewBag.msg</div>
+}
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

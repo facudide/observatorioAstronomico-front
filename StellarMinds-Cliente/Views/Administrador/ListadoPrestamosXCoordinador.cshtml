@@ -1,0 +1,83 @@
+@using StellarMinds_Cliente.Models.Prestamos
+@using StellarMinds_Cliente.Models.Usuarios
+
+@{
+    ViewData["Title"] = "Préstamos por Coordinador";
+    List<UsuarioListadoModel> coordinadores = ViewBag.Coordinadores;
+    List<PrestamoListadoModel> prestamos = ViewBag.Prestamos;
+}
+
+<h1 class="page-title">Préstamos por Coordinador</h1>
+<p class="page-subtitle">Seleccioná un coordinador para ver sus préstamos registrados</p>
+
+<form method="get" asp-controller="Administrador" asp-action="ListadoPrestamosXCoordinador" class="filter-bar">
+    <select name="id" class="form-control" style="width:auto; min-width:220px;" onchange="this.form.submit()">
+        <option value="0">-- Seleccione un coordinador --</option>
+        @if (coordinadores != null)
+        {
+            @foreach (UsuarioListadoModel c in coordinadores)
+            {
+                <option value="@c.Id" selected="@(ViewBag.CoordinadorIdSeleccionado == c.Id)">
+                    @c.Nombre @c.Apellido
+                </option>
+            }
+        }
+    </select>
+</form>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (prestamos == null)
+{
+    <div class="alert alert-info">Seleccioná un coordinador para ver sus préstamos.</div>
+}
+else if (!prestamos.Any())
+{
+    <div class="alert alert-info">Este coordinador no tiene préstamos registrados.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Fecha inicio</th>
+                <th>Fecha fin</th>
+                <th>Estado</th>
+                <th>Telescopio</th>
+                <th>Montura</th>
+                <th>Cámara</th>
+                <th>Ocular</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (PrestamoListadoModel p in prestamos)
+            {
+                <tr>
+                    <td>@p.FechaInicio.ToString("dd/MM/yyyy")</td>
+                    <td>@p.FechaFin.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (p.EstadoPrestamo.ToString() == "EN_PRESTAMO")
+                        {
+                            <span class="badge-estado badge-enprestamo">En préstamo</span>
+                        }
+                        else
+                        {
+                            <span class="badge-estado badge-devuelto">@p.EstadoPrestamo</span>
+                        }
+                    </td>
+                    <td>@($"{p.TelescopioMarca} {p.TelescopioModelo}".Trim())</td>
+                    <td>@($"{p.MonturaMarca} {p.MonturaModelo}".Trim())</td>
+                    <td>@(string.IsNullOrWhiteSpace(p.CamaraMarca) ? "-" : $"{p.CamaraMarca} {p.CamaraModelo}".Trim())</td>
+                    <td>@(string.IsNullOrWhiteSpace(p.OcularMarca) ? "-" : $"{p.OcularMarca} {p.OcularModelo}".Trim())</td>
+                    <td>
+                        <a asp-controller="Administrador" asp-action="AuditoriasPrestamo" asp-route-id="@p.Id" class="btn btn-info btn-sm">Auditorías</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

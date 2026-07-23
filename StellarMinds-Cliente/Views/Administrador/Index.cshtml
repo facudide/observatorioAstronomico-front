@@ -1,0 +1,56 @@
+﻿@* Index Admin *@
+<div class="container mt-5">
+    <h2 class="mb-4">Panel del Administrador</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Socios</h5>
+                    <p class="card-text">Registrá nuevos socios en el sistema.</p>
+                    <a asp-controller="Administrador" asp-action="AltaUsuario" class="btn btn-primary">Dar de alta</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Equipos</h5>
+                    <p class="card-text">Administrá el inventario de equipos.</p>
+                    <a asp-controller="Equipo" asp-action="Index" class="btn btn-primary">Gestionar</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Socios por telescopio</h5>
+                    <p class="card-text">Consultá qué socios usaron un telescopio.</p>
+                    <a asp-controller="Telescopio" asp-action="Index" class="btn btn-primary">Ver listado</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mt-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Auditoría</h5>
+                    <p class="card-text">Revisá el historial de préstamos y devoluciones.</p>
+                    <a asp-controller="Administrador" asp-action="ListadoPrestamosXCoordinador" class="btn btn-primary">Ver auditoría</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mt-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Ranking de objetos celestes</h5>
+                    <p class="card-text">Mirá los objetos más observados por los socios.</p>
+                    <a asp-controller="ObjetoCeleste" asp-action="Ranking" class="btn btn-primary">Ver ranking</a>
+                </div>
+            </div>
+        </div>
+        @if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+    </div>
+</div>

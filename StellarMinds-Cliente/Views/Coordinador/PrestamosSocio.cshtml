@@ -1,0 +1,52 @@
+@using StellarMinds_Cliente.Models.Prestamos
+@model IEnumerable<PrestamoListadoModel>
+
+@{
+    ViewData["Title"] = "Préstamos en curso";
+}
+
+<div class="mb-3">
+    <a asp-action="Socios" class="btn btn-secondary btn-sm">← Volver</a>
+</div>
+
+<h1 class="page-title">Préstamos en curso</h1>
+<p class="page-subtitle">Préstamos activos del socio seleccionado</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info mt-3">Este socio no tiene préstamos en curso.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Fecha inicio</th>
+                <th>Fecha fin</th>
+                <th>Telescopio</th>
+                <th>Montura</th>
+                <th>Cámara</th>
+                <th>Ocular</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (PrestamoListadoModel prestamo in Model)
+            {
+                <tr>
+                    <td>@prestamo.FechaInicio.ToString("dd/MM/yyyy")</td>
+                    <td>@prestamo.FechaFin.ToString("dd/MM/yyyy")</td>
+                    <td>@($"{prestamo.TelescopioMarca} {prestamo.TelescopioModelo}".Trim())</td>
+                    <td>@($"{prestamo.MonturaMarca} {prestamo.MonturaModelo}".Trim())</td>
+                    <td>@(string.IsNullOrWhiteSpace(prestamo.CamaraMarca) ? "-" : $"{prestamo.CamaraMarca} {prestamo.CamaraModelo}".Trim())</td>
+                    <td>@(string.IsNullOrWhiteSpace(prestamo.OcularMarca) ? "-" : $"{prestamo.OcularMarca} {prestamo.OcularModelo}".Trim())</td>
+                    <td>
+                        <form asp-action="DevolverPrestamo" asp-route-idPrestamo="@prestamo.Id" method="post">
+                            <button type="submit" class="btn btn-warning btn-sm">Devolver</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

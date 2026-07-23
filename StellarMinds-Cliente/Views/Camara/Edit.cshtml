@@ -1,0 +1,55 @@
+﻿@* Edit Camara *@
+@model StellarMinds_Cliente.Models.Equipos.CamaraEditModel
+@using StellarMinds_Cliente.Enums
+
+@{
+    ViewData["Title"] = "Editar Cámara";
+}
+
+<h2>Editar Cámara</h2>
+
+<form asp-action="Edit" method="post" asp-controller="Camara">
+    <div class="mb-3">
+        <label asp-for="Marca" class="form-label"></label>
+        <input asp-for="Marca" class="form-control" />
+        <span asp-validation-for="Marca" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Modelo" class="form-label"></label>
+        <input asp-for="Modelo" class="form-control" />
+        <span asp-validation-for="Modelo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="CantDisponible" class="form-label"></label>
+        <input asp-for="CantDisponible" class="form-control" />
+        <span asp-validation-for="CantDisponible" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TipoSensor" class="form-label"></label>
+        <select asp-for="TipoSensor" class="form-select"
+                asp-items="Html.GetEnumSelectList<TipoSensor>()">
+        </select>
+        <span asp-validation-for="TipoSensor" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Resolucion" class="form-label"></label>
+        <input asp-for="Resolucion" class="form-control" onkeypress="return /[0-9x]/.test(event.key)" />
+        <span asp-validation-for="Resolucion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PixelSize" class="form-label"></label>
+        <input asp-for="PixelSize" class="form-control" type="number" step="0.01"/>
+        <span asp-validation-for="PixelSize" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-controller="Equipo" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-danger">@ViewBag.msg</div>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

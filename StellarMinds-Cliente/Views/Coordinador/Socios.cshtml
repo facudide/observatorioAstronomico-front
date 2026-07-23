@@ -1,0 +1,47 @@
+@using StellarMinds_Cliente.Models.Usuarios
+@model IEnumerable<UsuarioListadoModel>
+
+@{
+    ViewData["Title"] = "Socios";
+}
+
+<h1 class="page-title">Socios</h1>
+<p class="page-subtitle">Seleccioná un socio para gestionar sus préstamos</p>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay socios registrados.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (UsuarioListadoModel socio in Model)
+            {
+                <tr>
+                    <td>@socio.Nombre</td>
+                    <td>@socio.Apellido</td>
+                    <td>@socio.Username</td>
+                    <td>@socio.Email</td>
+                    <td>
+                        <a asp-action="PrestamosSocio" asp-route-id="@socio.Id" class="btn btn-primary btn-sm">Ver préstamos</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

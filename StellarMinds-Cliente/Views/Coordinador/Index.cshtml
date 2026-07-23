@@ -1,0 +1,54 @@
+﻿<div class="container mt-5">
+    <h2 class="mb-4">Panel del Coordinador</h2>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Alta de préstamo</h5>
+                    <p class="card-text">Da de alta un nuevo préstamo.</p>
+                    <a asp-controller="Coordinador" asp-action="AltaPrestamo" class="btn btn-primary">Crear</a>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Devoluciones</h5>
+                    <p class="card-text">Gestioná las devoluciones de préstamos de los socios.</p>
+                    <a asp-action="Socios" class="btn btn-primary">Ir a devoluciones</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Socios por telescopio</h5>
+                    <p class="card-text">Consultá qué socios usaron un telescopio específico.</p>
+                    <a asp-action="Index" asp-controller="Telescopio" class="btn btn-primary">Ir al listado</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Ranking de objetos celestes</h5>
+                    <p class="card-text">Mirá los objetos más observados por los socios.</p>
+                    <a asp-controller="ObjetoCeleste" asp-action="Ranking" class="btn btn-primary">Ver ranking</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+            @if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}

@@ -1,0 +1,93 @@
+@using StellarMinds_Cliente.Models.Prestamos
+@model IEnumerable<StellarMinds_Cliente.Models.Prestamos.PrestamoListadoModel>
+
+@{
+    ViewData["Title"] = "Mis préstamos";
+    var meses = new[] { "Enero","Febrero","Marzo","Abril","Mayo","Junio",
+                        "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre" };
+}
+
+<h1 class="page-title">Mis préstamos</h1>
+<p class="page-subtitle">Filtrá por mes y año para ver tus préstamos</p>
+
+<form method="get" asp-controller="Socio" asp-action="PrestamosPorFecha" class="filter-bar">
+    <select name="mes" class="form-control" style="width:auto;">
+        @for (int m = 1; m <= 12; m++)
+        {
+            if ((int)ViewBag.Mes == m)
+            {
+                <option value="@m" selected>@meses[m - 1]</option>
+            }
+            else
+            {
+                <option value="@m">@meses[m - 1]</option>
+            }
+        }
+    </select>
+
+    <select name="anio" class="form-control" style="width:auto;">
+        @for (int a = DateTime.Now.Year - 3; a <= DateTime.Now.Year + 1; a++)
+        {
+            if ((int)ViewBag.Anio == a)
+            {
+                <option value="@a" selected>@a</option>
+            }
+            else
+            {
+                <option value="@a">@a</option>
+            }
+        }
+    </select>
+
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+</form>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay préstamos para este período.</div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Fecha inicio</th>
+                <th>Fecha fin</th>
+                <th>Estado</th>
+                <th>Telescopio</th>
+                <th>Montura</th>
+                <th>Cámara</th>
+                <th>Ocular</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (PrestamoListadoModel p in Model)
+            {
+                <tr>
+                    <td>@p.FechaInicio.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @p.FechaFin.ToString("dd/MM/yyyy")
+                        @if (p.EstaAtrasado)
+                        {
+                            <span class="badge-estado badge-atrasado ms-1">Atrasado</span>
+                        }
+                    </td>
+                    <td>
+                        @if (p.EstadoPrestamo.ToString() == "EN_PRESTAMO")
+                        {
+                            <span class="badge-estado badge-enprestamo">En préstamo</span>
+                        }
+                        else
+                        {
+                            <span class="badge-estado badge-devuelto">@p.EstadoPrestamo</span>
+                        }
+                    </td>
+                    <td>@($"{p.TelescopioMarca} {p.TelescopioModelo}".Trim())</td>
+                    <td>@($"{p.MonturaMarca} {p.MonturaModelo}".Trim())</td>
+                    <td>@(string.IsNullOrWhiteSpace(p.CamaraMarca) ? "-" : $"{p.CamaraMarca} {p.CamaraModelo}".Trim())</td>
+                    <td>@(string.IsNullOrWhiteSpace(p.OcularMarca) ? "-" : $"{p.OcularMarca} {p.OcularModelo}".Trim())</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

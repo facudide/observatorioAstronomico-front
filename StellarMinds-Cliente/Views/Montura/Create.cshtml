@@ -1,0 +1,77 @@
+@model StellarMinds_Cliente.Models.Equipos.MonturaAltaModel
+@using StellarMinds_Cliente.Enum
+
+@{
+    ViewData["Title"] = "Crear Montura";
+}
+
+<h1>Crear Nueva Montura</h1>
+
+<h4>Ingresa los datos de la montura</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" asp-controller="Montura" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Marca" class="control-label"></label>
+                <input asp-for="Marca" class="form-control" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Modelo" class="control-label"></label>
+                <input asp-for="Modelo" class="form-control" />
+                <span asp-validation-for="Modelo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CantDisponible" class="control-label"></label>
+                <input asp-for="CantDisponible" type="number" class="form-control" />
+                <span asp-validation-for="CantDisponible" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TipoMontura" class="control-label"></label>
+                <select asp-for="TipoMontura" class="form-control">
+                    <option value="">-- Seleccionar Tipo de Montura --</option>
+                    @foreach (TipoMontura tm in Enum.GetValues(typeof(TipoMontura)).Cast<TipoMontura>())
+                    {
+                        <option value="@((int)tm)">@tm.ToString()</option>
+                    } 
+                </select>
+                <span asp-validation-for="TipoMontura" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CargaUtil" class="control-label"></label>
+                <input asp-for="CargaUtil" type="number" step="0.01" value="1" class="form-control" />
+                <span asp-validation-for="CargaUtil" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="EsComputarizado" class="control-label"></label>
+                <input asp-for="EsComputarizado" type="checkbox" />
+                <span asp-validation-for="EsComputarizado" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Volver al Listado</a>
+</div>
+
+@if (ViewBag.msg != null)
+{
+    <div class="alert alert-danger">@ViewBag.msg</div>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

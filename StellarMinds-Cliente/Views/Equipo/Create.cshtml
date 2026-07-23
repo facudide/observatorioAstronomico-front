@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Crear Equipo";
+}
+
+<h2>¿Qué tipo de equipo querés crear?</h2>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <a asp-controller="Telescopio" asp-action="Create" class="btn btn-primary w-100">Telescopio</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Montura" asp-action="Create" class="btn btn-primary w-100">Montura</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Camara" asp-action="Create" class="btn btn-primary w-100">Cámara</a>
+    </div>
+    <div class="col-md-3">
+        <a asp-controller="Ocular" asp-action="Create" class="btn btn-primary w-100">Ocular</a>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}

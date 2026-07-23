@@ -1,0 +1,175 @@
+@using StellarMinds_Cliente.Models.ObjetosCelestes
+@using StellarMinds_Cliente.Models.Prestamos
+@model StellarMinds_Cliente.Models.Observaciones.ObservacionAltaModel
+
+@{
+    ViewData["Title"] = "Crear Observación";
+}
+
+<h1>Crear Observación</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="AltaObservacion" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @if ((ViewBag.Prestamos as IEnumerable<PrestamoListadoModel>)?.Any() == true)
+            {
+                <div class="form-group mb-3">
+                    <label asp-for="PrestamoId">Seleccione un préstamo</label>
+                    <select asp-for="PrestamoId" class="form-control" onchange="resetEvaluacion()">
+                        <option value="">Selecciona un Préstamo</option>
+                        @foreach (PrestamoListadoModel pm in ViewBag.Prestamos)
+                        {
+                            <option value="@pm.Id">
+                                @pm.TelescopioMarca @pm.TelescopioModelo - @pm.EstadoPrestamo
+                            </option>
+                        }
+                    </select>
+                    <span asp-validation-for="PrestamoId" class="text-danger"></span>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    No hay préstamos disponibles para realizar una observación.
+                </div>
+            }
+            <div class="form-group mb-3">
+                <label asp-for="ObjetoCelesteId">Seleccione un objeto celeste</label>
+                <select asp-for="ObjetoCelesteId" class="form-control" onchange="resetEvaluacion()">
+                    <option value="">Selecciona un Objeto Celeste</option>
+                    @foreach (ObjetoCelesteModel ocm in ViewBag.ObjetosCelestes as IEnumerable<ObjetoCelesteModel> ?? Enumerable.Empty<ObjetoCelesteModel>())
+                    {
+                        <option value="@ocm.Id">@ocm.Nombre - @ocm.Tipo</option>
+                    }
+                </select>
+                <span asp-validation-for="ObjetoCelesteId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Fecha">Seleccione la fecha de la observación</label>
+                <input asp-for="Fecha" type="date" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")"/>
+                <span asp-validation-for="Fecha" class="text-danger"></span>
+            </div>
+
+            <div id="loadingPanel" class="alert alert-info" style="display:none;">
+    ⏳ Espere mientras evaluamos la observación...
+</div>
+
+            <!-- Hidden fields para el resultado -->
+            <input type="hidden" id="ResultadoEvaluacion_Indicador" name="ResultadoEvaluacion.Indicador" />
+            <input type="hidden" id="ResultadoEvaluacion_Detalle" name="ResultadoEvaluacion.Detalle" />
+
+            <!-- Panel resultado -->
+            <div id="resultadoPanel" style="display:none;" class="alert mb-3">
+                <strong>Resultado: </strong><span id="spanIndicador"></span>
+                <p id="spanDetalle" class="mb-0"></p>
+            </div>
+
+            <div class="form-group">
+                <button type="button" class="btn btn-secondary" onclick="evaluar()">Evaluar Equipo</button>
+                @if ((ViewBag.Prestamos as IEnumerable<PrestamoListadoModel>)?.Any() == true)
+                {
+                    <button type="submit" id="btnConfirmar" class="btn btn-primary">
+                        Crear Observación
+                    </button>
+                }
+                <a asp-action="Index" class="btn btn-secondary">Volver</a>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+</div>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+<script>
+    document.querySelector('form').addEventListener('submit', function() {
+        if (!document.getElementById("ResultadoEvaluacion_Indicador").value) {
+            document.getElementById("ResultadoEvaluacion_Indicador").value = "0";
+            document.getElementById("ResultadoEvaluacion_Detalle").value = "Sin evaluación.";
+        }
+    });
+
+    function resetEvaluacion() {
+        document.getElementById("ResultadoEvaluacion_Indicador").value = "";
+        document.getElementById("ResultadoEvaluacion_Detalle").value = "";
+        document.getElementById("resultadoPanel").style.display = "none";
+    }
+
+    function evaluar() {
+        var prestamoId = document.getElementById("PrestamoId").value;
+        var objetoCelesteId = document.getElementById("ObjetoCelesteId").value;
+
+        if (!prestamoId || !objetoCelesteId) {
+            alert("Seleccione un préstamo y un objeto celeste antes de evaluar.");
+            return;
+        }
+
+            document.getElementById("loadingPanel").style.display = "block";
+
+        fetch(`/Socio/EvaluarObservacion?prestamoId=${prestamoId}&objetoCelesteId=${objetoCelesteId}`, {
+    method: 'POST'})
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Error en la solicitud");
+            }
+            return response.json();
+        })
+        .then(data => {
+
+    document.getElementById("loadingPanel").style.display = "none";
+
+    document.getElementById("ResultadoEvaluacion_Indicador").value = data.indicador;
+    document.getElementById("ResultadoEvaluacion_Detalle").value = data.detalle ?? "";
+
+    let textoIndicador = "";
+
+    switch (parseInt(data.indicador)) {
+        case 0:
+            textoIndicador = "Ideal";
+            break;
+        case 1:
+            textoIndicador = "Adecuado";
+            break;
+        case 2:
+            textoIndicador = "No Recomendable";
+            break;
+        default:
+            textoIndicador = data.indicador;
+            break;
+    }
+
+    document.getElementById("spanIndicador").innerText = textoIndicador;
+    document.getElementById("spanDetalle").innerText = data.detalle ?? "";
+
+    var panel = document.getElementById("resultadoPanel");
+    panel.style.display = "block";
+
+    if (data.indicador === 2 || data.indicador === "NoRecomendable" || data.indicador === "NO RECOMENDABLE") {
+        panel.className = "alert mb-3 alert-danger";
+    } else if (data.indicador === 1 || data.indicador === "Adecuado" || data.indicador === "ADECUADO") {
+        panel.className = "alert mb-3 alert-warning";
+    } else {
+        panel.className = "alert mb-3 alert-success";
+    }
+
+    document.getElementById("btnConfirmar").disabled = false;
+})
+        .catch(() => {
+            alert("Error al evaluar el equipo.");
+        });
+    }
+</script>
+}
