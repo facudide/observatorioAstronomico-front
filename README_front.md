@@ -17,8 +17,10 @@ Interfaz web que permite iniciar sesión según el rol del usuario (Administrado
 
 - Login con distintos roles (Administrador / Coordinador / Socio)
 - Gestión de equipamiento: telescopios, monturas, cámaras y oculares
+- Gestión de usuarios: alta de nuevos usuarios, listado de socios
 - Alta de préstamos, asociando equipo, socio y objeto celeste a observar
-- Consulta de préstamos por socio y devolución de equipos
+- Consulta de préstamos por socio y por coordinador, con auditorías y devolución de equipos
+- Ranking de objetos celestes más observados por los socios
 - Visualización del resultado de la evaluación de idoneidad del equipo (generada por IA en el backend)
 
 ## Tecnologías
@@ -48,6 +50,31 @@ El proyecto usa un `appsettings.json` con la URL base de la API:
 ```
 
 Para correr contra el backend en forma local, reemplazar `BaseUrl` por la dirección del backend corriendo en tu máquina (por ejemplo `http://localhost:5109/api/`).
+
+## Capturas
+
+### Login
+![Login](screenshots/01-login.png)
+
+### Gestión de equipos
+Inventario completo de telescopios, monturas, cámaras y oculares del club.
+![Gestión de equipos](screenshots/07-gestion-equipos.png)
+
+### Alta de préstamo
+El coordinador registra un préstamo asociando socio, telescopio, montura y (opcionalmente) cámara u ocular.
+![Alta de préstamo](screenshots/02-alta-prestamo.png)
+
+### Crear observación con evaluación de IA
+Al crear una observación, el sistema consulta a Gemini para evaluar si el equipo prestado es adecuado para el objeto celeste elegido, devolviendo un indicador (Ideal / Adecuado / No recomendable) con una explicación.
+![Crear observación](screenshots/05-crear-observacion.png)
+
+### Préstamos por coordinador
+Historial de préstamos gestionados por cada coordinador, con acceso a las auditorías de cada uno.
+![Préstamos por coordinador](screenshots/09-prestamos-por-coordinador.png)
+
+### Ranking de objetos celestes
+Los objetos celestes más observados por los socios del club.
+![Ranking de objetos celestes](screenshots/06-ranking-objetos-celestes.png)
 
 ## Backend relacionado
 
